@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg-shell: #F6F7F8;
+  --bg-surface: #FFFFFF;
+  --bg-recessed: #F1F3F5;
+  --bg-stage: #F3F4F6;
+  --border-hairline: #E5E7EB;
+  --border-interactive: #D1D5DB;
+  --ink-primary: #111827;
+  --ink-secondary: #4B5563;
+  --ink-muted: #6B7280;
+  --accent-emerald: #047857;
+  --accent-emerald-dot: #059669;
+  --accent-emerald-soft: #ECFDF5;
+  --accent-emerald-border: #A7F3D0;
+}
+
+@theme inline {
+  --color-background: var(--bg-shell);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-shell);
+  color: var(--ink-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle architectural dot grid for the inspection stage */
+.stage-dot-grid {
+  background-color: #F3F4F6;
+  background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Minimal hairline range slider for confidence threshold */
+input[type="range"].conf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #E5E7EB;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].conf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #111827;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.22), 0 0 0 1px #D1D5DB;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+input[type="range"].conf-slider::-webkit-slider-thumb:hover {
+  background: #1F2937;
+  transform: scale(1.06);
+}
+
+input[type="range"].conf-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #111827;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.22), 0 0 0 1px #D1D5DB;
+  cursor: pointer;
+}

@@ -1,0 +1,102 @@
+{
+  "model_checkpoint": "/content/roadpulse_ml/runs/roadpulse_v1/weights/best.pt",
+  "dataset_yaml": "/content/roadpulse_ml/dataset_subset/subset_data.yaml",
+  "split": "test",
+  "num_test_images": 800,
+  "overall": {
+    "precision": 0.5159,
+    "recall": 0.4645,
+    "f1": 0.4889,
+    "mAP50": 0.4458,
+    "mAP50_95": 0.2093
+  },
+  "per_class": {
+    "Longitudinal": {
+      "precision": 0.4809,
+      "recall": 0.3968,
+      "mAP50": 0.3687,
+      "mAP50_95": 0.1659
+    },
+    "Transverse": {
+      "precision": 0.4182,
+      "recall": 0.4646,
+      "mAP50": 0.3536,
+      "mAP50_95": 0.1488
+    },
+    "Alligator": {
+      "precision": 0.633,
+      "recall": 0.5425,
+      "mAP50": 0.5784,
+      "mAP50_95": 0.2957
+    },
+    "Pothole": {
+      "precision": 0.5317,
+      "recall": 0.4541,
+      "mAP50": 0.4826,
+      "mAP50_95": 0.2268
+    }
+  },
+  "error_analysis_at_conf_0_25_iou_0_50": {
+    "total_tp": 817,
+    "total_fp": 609,
+    "total_fn": 1099,
+    "background_images_total": 80,
+    "background_images_with_fp": 5,
+    "selected_failure_cases": [
+      {
+        "filename": "China_Drone_000725.jpg",
+        "category": "BG False Positive (conf=0.53)",
+        "gt_count": 0,
+        "pred_count": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      {
+        "filename": "China_Drone_000269.jpg",
+        "category": "BG False Positive (conf=0.50)",
+        "gt_count": 0,
+        "pred_count": 3,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0
+      },
+      {
+        "filename": "Norway_000100.jpg",
+        "category": "Missed Small Pothole (0.01% area)",
+        "gt_count": 2,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "filename": "Norway_006762.jpg",
+        "category": "Missed Small Pothole (0.01% area)",
+        "gt_count": 8,
+        "pred_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 8
+      },
+      {
+        "filename": "India_006129.jpg",
+        "category": "Class Confusion (Longitudinal->Alligator)",
+        "gt_count": 3,
+        "pred_count": 3,
+        "tp": 1,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "filename": "Norway_001571.jpg",
+        "category": "High Error (FP=7, FN=17)",
+        "gt_count": 26,
+        "pred_count": 16,
+        "tp": 9,
+        "fp": 7,
+        "fn": 17
+      }
+    ]
+  }
+}
