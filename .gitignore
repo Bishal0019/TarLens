@@ -1,0 +1,18 @@
+# Virtual environments
+.venv/
+backend/.venv/
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+dist/
+
+# Python caches
+**/__pycache__/
+*.pyc
+
+# Environment files
+.env
+.env.*
+
+# PyTorch checkpoints (keep backend/weights/tarlens_yolo11s.onnx tracked)
+*.pt

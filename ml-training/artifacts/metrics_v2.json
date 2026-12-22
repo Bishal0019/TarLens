@@ -1,0 +1,144 @@
+{
+  "model_checkpoint": "/content/roadpulse_ml/runs/roadpulse_v2/weights/best.pt",
+  "dataset_yaml": "/content/roadpulse_ml/dataset_v2/subset_v2.yaml",
+  "split": "test",
+  "num_test_images": 1000,
+  "overall": {
+    "precision": 0.5765,
+    "recall": 0.5611,
+    "f1": 0.5687,
+    "mAP50": 0.5691,
+    "mAP50_95": 0.2888
+  },
+  "per_class": {
+    "Longitudinal": {
+      "precision": 0.5809,
+      "recall": 0.6148,
+      "f1": 0.5973,
+      "mAP50": 0.6066,
+      "mAP50_95": 0.3464
+    },
+    "Transverse": {
+      "precision": 0.5364,
+      "recall": 0.5652,
+      "f1": 0.5504,
+      "mAP50": 0.5399,
+      "mAP50_95": 0.2522
+    },
+    "Alligator": {
+      "precision": 0.5827,
+      "recall": 0.6026,
+      "f1": 0.5925,
+      "mAP50": 0.6347,
+      "mAP50_95": 0.3338
+    },
+    "Pothole": {
+      "precision": 0.6059,
+      "recall": 0.4617,
+      "f1": 0.524,
+      "mAP50": 0.4951,
+      "mAP50_95": 0.2228
+    }
+  },
+  "per_country": {
+    "China_MotorBike": {
+      "images": 94,
+      "precision": 0.8569,
+      "recall": 0.7145,
+      "mAP50": 0.8333,
+      "mAP50_95": 0.5301
+    },
+    "Czech": {
+      "images": 74,
+      "precision": 0.4531,
+      "recall": 0.4672,
+      "mAP50": 0.4851,
+      "mAP50_95": 0.2017
+    },
+    "India": {
+      "images": 229,
+      "precision": 0.6714,
+      "recall": 0.3266,
+      "mAP50": 0.3732,
+      "mAP50_95": 0.1569
+    },
+    "Japan": {
+      "images": 385,
+      "precision": 0.4885,
+      "recall": 0.5153,
+      "mAP50": 0.5018,
+      "mAP50_95": 0.2321
+    },
+    "United_States": {
+      "images": 218,
+      "precision": 0.6695,
+      "recall": 0.4663,
+      "mAP50": 0.5428,
+      "mAP50_95": 0.3186
+    }
+  },
+  "error_analysis_at_conf_0_25_iou_0_50": {
+    "total_tp": 1045,
+    "total_fp": 597,
+    "total_fn": 900,
+    "background_images_total": 120,
+    "background_images_with_fp": 19,
+    "background_fp_rate": 0.1583,
+    "selected_failure_cases": [
+      {
+        "filename": "India_008429.jpg",
+        "category": "BG False Positive (conf=0.55)",
+        "gt_count": 0,
+        "pred_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "filename": "India_000984.jpg",
+        "category": "BG False Positive (conf=0.49)",
+        "gt_count": 0,
+        "pred_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "filename": "China_MotorBike_001437.jpg",
+        "category": "Missed Small Pothole (0.06% area)",
+        "gt_count": 2,
+        "pred_count": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "filename": "Japan_001919.jpg",
+        "category": "Missed Small Pothole (0.06% area)",
+        "gt_count": 6,
+        "pred_count": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "filename": "United_States_003161.jpg",
+        "category": "Class Confusion (Alligator->Longitudinal)",
+        "gt_count": 4,
+        "pred_count": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 1
+      },
+      {
+        "filename": "India_003741.jpg",
+        "category": "High Error (FP=4, FN=6)",
+        "gt_count": 7,
+        "pred_count": 5,
+        "tp": 1,
+        "fp": 4,
+        "fn": 6
+      }
+    ]
+  }
+}

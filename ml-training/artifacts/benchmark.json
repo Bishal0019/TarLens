@@ -1,0 +1,73 @@
+{
+  "device": "CPU",
+  "ort_providers": [
+    "CPUExecutionProvider"
+  ],
+  "num_warmup": 5,
+  "num_images": 30,
+  "image_names_sample": [
+    "China_MotorBike_000027.jpg",
+    "China_MotorBike_000070.jpg",
+    "China_MotorBike_000131.jpg",
+    "China_MotorBike_000146.jpg",
+    "China_MotorBike_000149.jpg"
+  ],
+  "onnx_model": {
+    "onnx_path": "/content/roadpulse_ml/tarlens_yolo11s.onnx",
+    "file_size_mb": 36.18,
+    "opset": 12,
+    "dynamic": false,
+    "simplify": true,
+    "imgsz": 640,
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          8,
+          8400
+        ],
+        "type": "tensor(float)"
+      }
+    ]
+  },
+  "pytorch_cpu_end_to_end": {
+    "mean_ms": 342.79,
+    "median_ms": 319.59,
+    "p95_ms": 421.71,
+    "min_ms": 285.69,
+    "max_ms": 427.9,
+    "fps_from_mean": 2.92
+  },
+  "onnxruntime_cpu_inference_only": {
+    "mean_ms": 327.51,
+    "median_ms": 335.22,
+    "p95_ms": 386.75,
+    "min_ms": 238.34,
+    "max_ms": 441.85,
+    "fps_from_mean": 3.05
+  },
+  "onnxruntime_cpu_preprocess_plus_inference": {
+    "mean_ms": 332.48,
+    "median_ms": 340.0,
+    "p95_ms": 392.22,
+    "min_ms": 242.49,
+    "max_ms": 451.48,
+    "fps_from_mean": 3.01
+  },
+  "speedup_ort_infer_vs_pytorch": 1.05,
+  "speedup_ort_preproc_plus_infer_vs_pytorch": 1.03,
+  "pt_file_size_mb": 18.29
+}
